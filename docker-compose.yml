@@ -1,0 +1,22 @@
+services:
+  bitcoind:
+    image: ruimarinho/bitcoin-core:26
+    container_name: symbol-btc-regtest
+    command:
+      - -regtest=1
+      - -server=1
+      - -txindex=1
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -rpcuser=bitcoin
+      - -rpcpassword=bitcoin
+      - -fallbackfee=0.0002
+      - -deprecatedrpc=create_bdb
+      - -wallet=swapbob
+      - -printtoconsole=1
+    ports:
+      - "18443:18443"
+      - "18444:18444"
+    volumes:
+      - ./bitcoin/bitcoin.conf:/home/bitcoin/.bitcoin/bitcoin.conf:ro
+      - ./bitcoin/init:/docker-entrypoint-initdb.d:ro

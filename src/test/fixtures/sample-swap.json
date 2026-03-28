@@ -1,0 +1,23 @@
+{
+  "swapId": "11111111-1111-4111-8111-111111111111",
+  "status": "INIT",
+  "secretHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "secretHashHex": "2f287b4d3d4910f6cada9e1bd1b4648099e8c52c81aa4a6aebfa6fc86f19834e",
+  "symbolNodeUrl": "http://localhost:3000",
+  "symbolNetworkType": 152,
+  "symbolGenerationHash": "GENHASH",
+  "symbolEpochAdjustment": 1615853185,
+  "symbolRecipientAddress": "TB6M4Y5FL5I7L6JQ7J6A2V7QVJ6NBY5Q7Q5V7TA",
+  "symbolMosaicIdHex": "6bed913fa20223f8",
+  "symbolAmountRelative": "10",
+  "symbolDurationBlocks": 576,
+  "btcRpcUrl": "http://127.0.0.1:18443",
+  "btcNetwork": "regtest",
+  "btcWalletName": "swapbob",
+  "btcAmountSats": 50000,
+  "btcRefundLocktime": 20,
+  "btcAlicePubKeyHex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "btcBobPubKeyHex": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+  "createdAt": "2026-03-28T00:00:00.000Z",
+  "updatedAt": "2026-03-28T00:00:00.000Z"
+}
