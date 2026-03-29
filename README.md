@@ -14,6 +14,7 @@ Current state:
 - core flow is implemented in TypeScript
 - unit tests and mocked integration tests exist
 - real Symbol node / real Bitcoin chain verification is still your responsibility
+- protocol shape is atomic swap, but implementation maturity is still MVP / PoC
 
 ---
 
@@ -26,6 +27,10 @@ This project implements a minimal Symbol ↔ BTC atomic swap MVP with:
 - file-based swap persistence
 
 The concrete operator flow is documented in `Minimal swap flow` below.
+
+This is not just a generic cross-chain swap demo.
+It uses the same `HASH256(secret)` across both chains, reveal-on-redeem semantics on Bitcoin, and timeout/refund paths on both sides.
+That is enough to call it an atomic swap MVP, not a production-grade atomic swap system.
 
 ---
 
@@ -42,6 +47,33 @@ This project does **not** include:
 - advanced chain reorg handling
 
 If you try to treat this as production-ready, that is a design error.
+
+---
+
+## Current weaknesses and countermeasures
+
+Weak points in the current MVP:
+- real-chain verification is still incomplete
+- chain reorg handling is weak
+- fee management and stuck transaction handling are weak
+- watcher-driven operation is not resilient to long coordinator downtime
+- key management is developer-grade, not production-grade
+
+Current countermeasures in this repository:
+- explicit state machine with bounded transitions
+- retryable vs terminal failure separation
+- refund path implemented instead of deferred
+- secret and signing material scrubbed from terminal persisted records
+- fixed-format validation for keys, hashes, addresses, and persisted records
+- command-scoped env validation before execution
+
+Remaining TODO:
+1. run manual Bitcoin testnet flow end to end and record failures
+2. run real Symbol + Bitcoin regtest E2E repeatedly until stable
+3. harden confirmation policy for reorg-prone states
+4. add fee bump / stuck transaction recovery strategy
+5. isolate signing credentials from the coordinator process
+6. define recovery rules for watcher downtime and restart gaps
 
 ---
 

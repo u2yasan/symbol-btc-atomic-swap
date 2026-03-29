@@ -749,22 +749,49 @@ Supported targets:
 
 ---
 
-## 17. Testing
+## 17. Known Weaknesses And Required Follow-up
 
-### 17.1 Unit tests
+Current MVP weaknesses:
+- real-chain verification is still incomplete
+- chain reorg handling is weak
+- fee bumping and stuck transaction recovery are weak
+- polling watchers are not resilient to long coordinator downtime
+- signer handling is developer-grade, not production-grade
+
+Current mitigations already present in this repository:
+- explicit state machine with bounded transitions
+- retryable vs terminal failure separation
+- mandatory refund path
+- terminal record scrubbing for secret material
+- fixed-format validation for persisted and env inputs
+- command-scoped env validation before execution
+
+Required follow-up work before stronger atomic-swap claims:
+1. run the manual Bitcoin testnet path end to end and record observed failure modes
+2. repeat real Symbol + Bitcoin regtest E2E until the flow is operationally stable
+3. define stronger confirmation policies for reorg-sensitive transitions
+4. implement fee bumping and stuck transaction recovery
+5. isolate signing credentials from the coordinator process
+6. define restart and recovery behavior for watcher downtime gaps
+
+---
+
+## 18. Testing
+
+### 18.1 Unit tests
 Required:
 - `hash256.spec.ts`
 - `htlc-script.spec.ts`
 - `secret-encoding.spec.ts`
 - `state-machine.spec.ts`
 
-### 17.2 Integration tests
+### 18.2 Integration tests
 Required:
 - `symbol-btc-happy-path.spec.ts`
 - `btc-refund.spec.ts`
 - `symbol-timeout.spec.ts`
 
-### 17.3 Test vector requirement
+### 18.3 Test vector requirement
 A fixed vector must exist with:
 - secret
 - secretHash
@@ -776,7 +803,7 @@ This is mandatory. Without fixed vectors, implementation drift is likely.
 
 ---
 
-## 18. Acceptance Criteria
+## 19. Acceptance Criteria
 
 The MVP is accepted only if all of the following are true:
 
