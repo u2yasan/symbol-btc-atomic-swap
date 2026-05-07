@@ -7,7 +7,7 @@ import {
   type SignedSymbolTransaction,
   type SymbolTransactionBuildParams,
 } from './symbol-client.js';
-import { validateSecretHashHex, validateSecretHex } from './symbol-encoder.js';
+import { secretHexToBytes, validateSecretHashHex } from './symbol-encoder.js';
 
 export interface BuildSecretProofParams extends SymbolTransactionBuildParams {
   recipientAddress: string;
@@ -21,7 +21,7 @@ export function buildSecretProofTransaction(params: BuildSecretProofParams): Sig
       new Address(params.recipientAddress),
       new Hash256(validateSecretHashHex(params.secretHashHex)),
       models.LockHashAlgorithm.HASH_256,
-      validateSecretHex(params.secretHex),
+      secretHexToBytes(params.secretHex),
     ),
   );
 }
@@ -34,7 +34,7 @@ export async function announceSecretProofTransaction(
       new Address(params.recipientAddress),
       new Hash256(validateSecretHashHex(params.secretHashHex)),
       models.LockHashAlgorithm.HASH_256,
-      validateSecretHex(params.secretHex),
+      secretHexToBytes(params.secretHex),
     ),
   );
 }

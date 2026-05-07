@@ -17,4 +17,9 @@ test('buildSecretProofTransaction returns a signed payload and hash', () => {
 
   assert.match(built.payload, /^[0-9A-F]+$/);
   assert.match(built.hash, /^[0-9A-F]{64}$/);
+  assert.match(
+    built.payload,
+    /200002000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F$/,
+  );
+  assert.doesNotMatch(built.payload, /4000023030/);
 });

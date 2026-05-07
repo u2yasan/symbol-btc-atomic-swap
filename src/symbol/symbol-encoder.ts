@@ -24,6 +24,10 @@ export function validateSecretHex(secretHex: string): string {
   return normalized;
 }
 
+export function secretHexToBytes(secretHex: string): Uint8Array {
+  return Buffer.from(validateSecretHex(secretHex), 'hex');
+}
+
 export function validateSecretHashHex(secretHashHex: string): string {
   const normalized = normalizeHex(secretHashHex);
   if (normalized.length !== SECRET_HASH_BYTES * 2) {
