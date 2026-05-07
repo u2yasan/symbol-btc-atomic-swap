@@ -90,7 +90,7 @@ Remaining TODO:
 ## Repository structure
 
 ```text
-symbol-btc-atomic-swap/
+symbol-btc-cross-chain-swap/
 ├─ README.md
 ├─ SPEC.md
 ├─ package.json

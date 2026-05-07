@@ -224,7 +224,7 @@ stateDiagram-v2
 ## 6. Repository Structure
 
 ```text
-symbol-btc-atomic-swap/
+symbol-btc-cross-chain-swap/
 ├─ README.md
 ├─ SPEC.md
 ├─ package.json
@@ -766,7 +766,7 @@ Current mitigations already present in this repository:
 - fixed-format validation for persisted and env inputs
 - command-scoped env validation before execution
 
-Required follow-up work before stronger atomic-swap claims:
+Required follow-up work before stronger cross-chain swap claims:
 1. run the manual Bitcoin testnet path end to end and record observed failure modes
 2. repeat real Symbol + Bitcoin regtest E2E until the flow is operationally stable
 3. define stronger confirmation policies for reorg-sensitive transitions

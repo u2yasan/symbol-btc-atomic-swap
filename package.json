@@ -1,5 +1,5 @@
 {
-  "name": "symbol-btc-atomic-swap",
+  "name": "symbol-btc-cross-chain-swap",
   "version": "0.1.0",
   "private": true,
   "description": "Minimal Symbol <-> Bitcoin atomic swap MVP using TypeScript and Bitcoin regtest",

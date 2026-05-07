@@ -1,7 +1,7 @@
 # Bitcoin regtest notes
 
 This document is regtest-specific.
-For Bitcoin testnet operation, use [docs/runbook.md](/Users/utsu/local-repository/symbol-btc-atomic-swap/docs/runbook.md).
+For Bitcoin testnet operation, use [docs/runbook.md](/Users/utsu/local-repository/symbol-btc-cross-chain-swap/docs/runbook.md).
 
 For regtest, this project assumes a local Bitcoin Core node exposed at:
 - RPC: `127.0.0.1:18443`
